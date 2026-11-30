@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  --ink: #202c35;
+  --muted: #4f616a;
+  --link: #244f69;
+  --wash: #f2f6f7;
+  --accent: #426d7e;
+  --line: #d1dadc;
+  --serif: 'STIX Two Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.57 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+.page {
+  width: calc(100% - 3rem);
+  max-width: 47.5rem;
+  margin: 0 auto;
+  padding: 3.5rem 0 4rem;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: pretty; }
+h1 { font-size: clamp(2.65rem, 5vw, 3.32rem); line-height: 1.05; font-weight: 500; letter-spacing: -.035em; }
+h2 { margin-bottom: .74rem; font-size: 1.63rem; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
+h3 { font-size: 1.28rem; line-height: 1.33; font-weight: 600; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; text-decoration-color: #92a9bc; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.contact, .date, .status, .detail, .paper nav { font-family: var(--sans); }
+.identity { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-bottom: 1.28rem; border-bottom: 1px solid var(--line); }
+.email { display: inline-block; margin-top: .39rem; font: .96rem/1.5 var(--sans); }
+.contact { display: flex; align-items: baseline; gap: 1.15rem; flex-wrap: wrap; font-size: .95rem; }
+.format { color: var(--muted); font-size: .87rem; }
+.bio { margin-top: 1.25rem; }
+.bio p + p { margin-top: .62rem; }
+section { margin-top: 1.75rem; scroll-margin-top: 1rem; }
+#research { margin-top: 1.7rem; }
+.entry { margin: 0; background: var(--wash); border-inline-start: 2px solid var(--accent); padding: 1rem 1.23rem 1.08rem; }
+.byline { margin-top: .25rem; }
+.paper-description { margin-top: .55rem; }
+.status { margin-top: .18rem; color: var(--muted); font-size: .9rem; }
+.dated-list { padding: 0; list-style: none; }
+.dated-list li { display: grid; grid-template-columns: 5.9rem minmax(0, 1fr); column-gap: .65rem; align-items: baseline; line-height: 1.42; }
+.dated-list li + li { margin-top: .36rem; }
+.date { color: var(--muted); font-size: .91rem; font-variant-numeric: tabular-nums; }
+.detail { display: block; color: var(--muted); font-size: .91rem; line-height: 1.52; }
+.section-intro { margin: -.08rem 0 .55rem; }
+.teaching-list li + li { margin-top: .48rem; }
+.paper nav { font-size: .94rem; margin-bottom: 1.95rem; }
+.paper h1 { font-size: 2.26rem; line-height: 1.13; font-weight: 600; letter-spacing: 0; }
+.paper .byline { margin-top: .8rem; }
+.paper .status { margin-top: .45rem; }
+.paper { max-width: 43rem; }
+.paper-summary p + p { margin-top: .75rem; }
+@media (max-width: 36rem) {
+  .page { width: calc(100% - 2.5rem); padding: 1.8rem 0 2.8rem; }
+  body { font-size: 1.065rem; }
+  h1 { font-size: 2.49rem; }
+  .identity { display: block; padding-bottom: 1rem; }
+  .contact { margin-top: .68rem; }
+  .entry { padding: .77rem .85rem .9rem; }
+  .bio { margin-top: 1.15rem; }
+  section { margin-top: 1.45rem; }
+  .dated-list li { grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: .5rem; }
+  .date, .detail { font-size: .88rem; }
+  .paper h1 { font-size: 1.89rem; }
+  .paper nav { margin-bottom: 1.45rem; }
+}
+@media (max-width: 25rem) {
+  .dated-list li { display: block; }
+  .dated-list li + li { margin-top: .63rem; }
+  .date { display: block; margin-bottom: .07rem; }
+}
+@media print {
+  body { font-size: 11pt; color: #000; }
+  .page { width: 100%; max-width: none; padding: 0; }
+  h1 { font-size: 26pt; }
+  h2, .paper h1 { font-size: 17pt; }
+  .paper nav, .identity nav { display: none; }
+  .entry { padding-left: 0; border: 0; background: none; }
+  .dated-list li, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
