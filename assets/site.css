@@ -43,7 +43,7 @@ section { margin-top: 1.75rem; scroll-margin-top: 1rem; }
 .entry { margin: 0; background: var(--wash); border-inline-start: 2px solid var(--accent); padding: 1rem 1.23rem 1.08rem; }
 .byline { margin-top: .25rem; }
 .paper-description { margin-top: .55rem; }
-.status { margin-top: .18rem; color: var(--muted); font-size: .9rem; }
+.status { margin-top: .18rem; color: var(--muted); font-size: 1rem; }
 .dated-list { padding: 0; list-style: none; }
 .dated-list li { display: grid; grid-template-columns: 5.9rem minmax(0, 1fr); column-gap: .65rem; align-items: baseline; line-height: 1.42; }
 .dated-list li + li { margin-top: .36rem; }
@@ -54,7 +54,7 @@ section { margin-top: 1.75rem; scroll-margin-top: 1rem; }
 .paper nav { font-size: .94rem; margin-bottom: 1.95rem; }
 .paper h1 { font-size: 2.26rem; line-height: 1.13; font-weight: 600; letter-spacing: 0; }
 .paper .byline { margin-top: .8rem; }
-.paper .status { margin-top: .45rem; }
+.paper .status { margin-top: .45rem; color: var(--ink); font-weight: 600; }
 .paper { max-width: 43rem; }
 .paper-summary p + p { margin-top: .75rem; }
 @media (max-width: 36rem) {
