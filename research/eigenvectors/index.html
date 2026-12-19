@@ -6,23 +6,51 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Parameter-Free Riemannian Gradient Methods for Computing Both Extremal Eigenvectors. Qiushi Lu, Jelena Diakonikolas, and Puqian Wang.">
   <title>Parameter-Free Riemannian Gradient Methods for Computing Both Extremal Eigenvectors | Qiushi Lu</title>
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script defer src="../../assets/analytics.js" data-page="/research/eigenvectors/"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261219">
+  <script defer src="../../assets/analytics.js?v=20261219" data-page="/research/eigenvectors/"></script>
+  <script defer src="../../assets/pendulum.js"></script>
 </head>
 <body>
   <main class="page paper">
-    <nav aria-label="Back to the author’s website"><a href="../../">Qiushi Lu’s homepage</a></nav>
+    <nav aria-label="Back to the author’s website"><a href="../../"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Qiushi Lu’s homepage</a></nav>
     <article>
       <header>
-        <h1>Parameter-Free Riemannian Gradient Methods for Computing Both Extremal Eigenvectors</h1>
-        <p class="byline"><a href="../../">Qiushi Lu</a>, <a href="https://www.jelena-diakonikolas.com/">Jelena Diakonikolas</a>, and <a href="https://puqianwang.github.io/">Puqian Wang</a> · 2026</p>
-        <!-- On release, replace the status with the posting date and links to the PDF and arXiv. -->
-        <p class="status" id="full-text">We expect to post the full paper here in December.</p>
+        <h1><span class="nowrap">Parameter-Free</span> Riemannian Gradient Methods for Computing Both Extremal Eigenvectors</h1>
+        <p class="byline"><a href="../../">Qiushi Lu</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.jelena-diakonikolas.com/">Jelena Diakonikolas</a>, and&nbsp;<a target="_blank" rel="noopener noreferrer" href="https://puqianwang.github.io/">Puqian&nbsp;Wang</a></p>
+        <div class="actions" id="full-text">
+          <a class="pdfbtn" href="Lu_Diakonikolas_Wang_2026-12-18.pdf" data-count-click="paper-pdf-project"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M13.5 2.7H5.7A1.7 1.7 0 0 0 4 4.4v15.2a1.7 1.7 0 0 0 1.7 1.7h12.6a1.7 1.7 0 0 0 1.7-1.7V9.2z"/><path d="M13.5 3v6.2H20M8 13h8M8 16.5h6"/></svg>Full paper (PDF)</a>
+          <time datetime="2026-12-18">December 18, 2026</time>
+        </div>
       </header>
       <section class="paper-summary" aria-labelledby="summary-title">
         <h2 id="summary-title">Summary</h2>
-        <p>We developed a family of adaptive, parameter-free stepsizes so that one run of Riemannian gradient descent on the Rayleigh quotient recovers both extremal eigenvectors of a real symmetric matrix. No prior bounds on the eigenvalues are needed.</p>
-        <p>As at the edge of stability in neural networks, the iterates oscillate yet make progress. We prove local geometric convergence of eigenvector recovery for this method. We then design a modified method and prove global geometric convergence from a random start.</p>
+        <p>We propose a family of parameter-free Riemannian gradient descent (RGD) methods that simultaneously recover eigenvectors for the largest and smallest eigenvalues of a real symmetric matrix. Our adaptive stepsizes require no knowledge of the spectrum and fall well outside the stable regime in which RGD has previously been analyzed. The iterates can settle into pendulum-like motion, allowing us to recover <em>both</em> extremal eigenvectors from consecutive iterates.</p>
+        <figure aria-labelledby="figCap">
+          <div id="player" data-state="ready">
+            <button class="screen" id="movie" disabled aria-describedby="figCap" aria-label="Play animation" type="button">
+              <img id="poster" width="1170" height="510" alt="A point on a sphere swings between two positions marked by red crosses. On the right, the red and blue curves level off while the green curve falls toward zero." src="pendulum.png">
+              <video muted playsinline preload="none" width="1170" height="510" hidden aria-label="Pendulum motion through 16 iterations">
+                <source src="pendulum.mp4" type="video/mp4">
+                <source src="pendulum.webm" type="video/webm">
+              </video>
+            </button>
+            <div class="playerbar" hidden>
+              <button id="play" type="button">
+                <span class="ready"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.8q0-1.2 1.2-.5L21 11.2q1.1.8 0 1.6L7.2 20.7q-1.2.7-1.2-.5Z"/></svg>Play animation</span>
+                <span class="running"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path stroke-width="4.5" d="M7.8 5v14M16.2 5v14"/></svg>Pause</span>
+                <span class="ended"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M3 5v6h6M4 10a8.5 8.5 0 1 1 .5 6.5"/></svg>Replay</span>
+                <span class="paused"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.8q0-1.2 1.2-.5L21 11.2q1.1.8 0 1.6L7.2 20.7q-1.2.7-1.2-.5Z"/></svg>Resume</span>
+              </button>
+              <input id="track" type="range" aria-label="Animation position" min="0" max="11.77222" step="0.001" value="0">
+              <span id="clock" aria-hidden="true">0:00 / 0:12</span>
+              <button id="zoomFig" type="button" title="Enlarge figure" aria-label="Enlarge figure"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+            </div>
+            <p id="noVideo"><a id="saveMovie" href="pendulum.mp4" download="Figure_1_Pendulum.mp4">Download the animation (MP4)</a></p>
+          </div>
+          <figcaption id="figCap">Rescaled RGD (RRGD) on a 3 × 3 matrix. The black circle marks the current iterate as it swings back and forth, approaching the two red crosses. The arrows show its components along the eigenvectors for the largest (red), middle (green), and smallest (blue) eigenvalues. The curves on the right track the arrows’ squared lengths. The green component decays geometrically.</figcaption>
+        </figure>
+        <p>We establish local convergence rates and provide evidence that global rates are unattainable for these updates. We then introduce a lifted, lazy variant that recovers both extremal eigenvectors at a global linear rate with high probability from a random start. It matches the complexity of two runs of shifted power iteration without knowing the shifts.</p>
+        <p>Our analysis rests on mapping RGD to natural gradient descent under the Fisher metric on an implicitly defined convex problem over the probability simplex. This provides a new explanation for why eigenvalue problems are tractable on the sphere.</p>
       </section>
     </article>
   </main>

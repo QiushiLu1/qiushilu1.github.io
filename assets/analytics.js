@@ -69,6 +69,10 @@
   document.addEventListener('visibilitychange', countWhenVisible);
   countWhenVisible();
 
+  document.addEventListener('paper-animation-played', () => {
+    count('paper-animation', true);
+  }, { once: true });
+
   for (const link of document.querySelectorAll('a[data-count-click]')) {
     link.addEventListener('click', () => count(link.dataset.countClick, true));
     link.addEventListener('auxclick', event => {
