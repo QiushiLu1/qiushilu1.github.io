@@ -22,22 +22,15 @@
     const host = source.hostname.replace(/\.$/, '');
     if (!['http:', 'https:'].includes(source.protocol) || host === location.hostname) return '';
 
-    // Report the parent site only. Omit unfamiliar suffixes rather than send a full host.
-    const labels = host.split('.');
-    const suffix = labels[labels.length - 1];
-    const shortSuffixes = 'com org net edu gov ca io ai dev app info site tech de ch nl eu'.split(' ');
-    const compoundSuffixes = (
-      'ac.uk co.uk org.uk ac.jp ac.kr ac.in ac.nz edu.au edu.cn edu.hk edu.sg edu.tw edu.br edu.mx ' +
-      'ab.ca bc.ca mb.ca nb.ca nf.ca nl.ca ns.ca nt.ca nu.ca on.ca pe.ca qc.ca sk.ca yk.ca gc.ca ' +
-      'co.io com.io edu.io gov.io mil.io net.io nom.io org.io com.ai net.ai off.ai org.ai'
-    ).split(' ');
-    const hasCompoundSuffix = compoundSuffixes.includes(labels.slice(-2).join('.'));
-    if (!hasCompoundSuffix && !shortSuffixes.includes(suffix)) return '';
-    const length = hasCompoundSuffix ? 3 : 2;
-    if (labels.length < length) return '';
-    const parent = labels[labels.length - length];
-    if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(parent)) return '';
-    return labels.slice(-length).join('.');
+    // Keep public hostnames, never paths, queries, credentials, or ports.
+    const domain = host.replace(/^www\./, '');
+    if (domain.length > 253 || !/\.[a-z]{2,63}$/.test(domain)) return '';
+    if (!domain.split('.').every(label =>
+      /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return '';
+    if (/\.(localhost|local|lan|home|internal|onion|test|invalid|example|arpa|corp)$/.test(domain)) return '';
+    if (/(^|\.)(intranet|internal|private|vpn|localhost)(\.|$)/.test(domain)) return '';
+    if (/(^|\.)(?:[0-9a-f]{16,}|[a-z0-9-]{32,}|[0-9]{7,})(\.|$)/.test(domain)) return '';
+    return domain;
   }
 
   function count(path, isClick = false) {
